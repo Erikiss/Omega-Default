@@ -111,6 +111,21 @@ http {
             proxy_send_timeout 600s;
         }
 
+        # Research ledger (plugin research_ledger): the daily digest of a private
+        # GitHub repository. Only this one file, read-only; the token stays here.
+        location = /research-ledger/agent/research.json {
+            limit_except GET { deny all; }
+            rewrite ^ /repos/Erikiss/research-ledger/contents/agent/research.json? break;
+            proxy_pass https://api.github.com;
+            proxy_set_header Authorization "Bearer ${RESEARCH_LEDGER_TOKEN}";
+            proxy_set_header Accept "application/vnd.github.raw+json";
+            proxy_set_header User-Agent "omega-research-ledger";
+            proxy_set_header Host api.github.com;
+            proxy_ssl_server_name on;
+            proxy_ssl_protocols TLSv1.2 TLSv1.3;
+            proxy_http_version 1.1;
+        }
+
         # Telegram: rewrite URL to inject bot token in path.
         # Agent calls /telegram/getUpdates → proxy rewrites to
         # /bot<TOKEN>/getUpdates and forwards to Telegram.

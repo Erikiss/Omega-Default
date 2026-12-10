@@ -1,0 +1,5 @@
+# Plugins of this fork (loaded through customPluginsConfigPath in config.yaml)
+
+- name: research_ledger
+  loader: metta
+  location: "{REPO}/plugins/research_ledger"
