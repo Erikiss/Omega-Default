@@ -25,7 +25,7 @@ showStartupVersion: true
 # See https://docs.python.org/3/library/logging.config.html#configuration-file-format
 logConfigPath: ""
 # Path to the YAML file containing custom plugins. An empty value disables custom plugins.
-customPluginsConfigPath: ""
+customPluginsConfigPath: "repos/Omega/config/plugins-custom.yaml"
 # Directory containing persistent memory files such as history.metta.
 memoryDirectory: "./repos/Omega/memory"
 
@@ -180,3 +180,11 @@ openClawEnabled: disabled
 # See plugins/openclaw/README.md.
 openClawURL: "http://172.17.0.1:18789"
 openClawAgent: "main"
+
+# Research ledger (plugin plugins/research_ledger, see its README.md)
+# Telegram group for the daily message; empty = the owner's private chat
+researchChat: ""
+# Send the digest of each new day once: an | aus
+researchDaily: "an"
+# Lowest relevance in the daily message (1-3)
+researchMinRelevance: "2"
